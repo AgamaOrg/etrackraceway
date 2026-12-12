@@ -1,26 +1,142 @@
+/* Hallmark v2.0.0 | theme: formula1-official (by request: formula1.com colors & spacing) | genre: editorial-motorsport | signature: 3-step visual calendar & slot-grid booking portal */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Classic Formula 1 Color System */
+  --bg-asphalt: #0f0f14;
+  --bg-carbon: #15151e;
+  --bg-paddock: #1f1f2b;
+  --bg-paddock-elevated: #2a2a38;
+  --bg-pit-white: #f3f3f5;
+  --bg-pure-white: #ffffff;
+
+  --f1-red: #e10600;
+  --f1-red-hover: #ff1e17;
+  --f1-red-soft: rgba(225, 6, 0, 0.12);
+
+  --ink-light: #ffffff;
+  --ink-light-muted: #a8a8b8;
+  --ink-dark: #15151e;
+  --ink-dark-muted: #525260;
+
+  --line-dark: #2c2c3a;
+  --line-light: #dcdce4;
+
+  --signal-green: #00d27a;
+  --signal-amber: #f59e0b;
+
+  --font-display: var(--font-titillium), "Titillium Web", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-asphalt: var(--bg-asphalt);
+  --color-carbon: var(--bg-carbon);
+  --color-paddock: var(--bg-paddock);
+  --color-paddock-elevated: var(--bg-paddock-elevated);
+  --color-pit-white: var(--bg-pit-white);
+  --color-f1-red: var(--f1-red);
+  --color-f1-red-hover: var(--f1-red-hover);
+  --color-ink-light: var(--ink-light);
+  --color-ink-light-muted: var(--ink-light-muted);
+  --color-ink-dark: var(--ink-dark);
+  --color-ink-dark-muted: var(--ink-dark-muted);
+  --color-line-dark: var(--line-dark);
+  --color-line-light: var(--line-light);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background-color: var(--bg-asphalt);
+  color: var(--ink-light);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  background-color: var(--bg-asphalt);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Formula 1 top-right curved racing frames */
+.f1-frame-dark {
+  border-top: 2px solid var(--line-dark);
+  border-right: 2px solid var(--line-dark);
+  border-top-right-radius: 18px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.f1-frame-dark:hover {
+  border-color: var(--f1-red);
+}
+
+.f1-frame-light {
+  border-top: 2px solid var(--line-light);
+  border-right: 2px solid var(--line-light);
+  border-top-right-radius: 18px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.f1-frame-light:hover {
+  border-color: var(--f1-red);
+}
+
+.f1-frame-red {
+  border-top: 4px solid var(--f1-red);
+  border-right: 4px solid var(--f1-red);
+  border-top-right-radius: 20px;
+}
+
+/* Classic Formula 1 Red & White kerb stripe */
+.f1-kerb-stripe {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--f1-red) 0px,
+    var(--f1-red) 14px,
+    var(--bg-pure-white) 14px,
+    var(--bg-pure-white) 28px
+  );
+}
+
+/* Accessible instant focus ring */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--f1-red);
+  outline-offset: 2px;
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--f1-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
