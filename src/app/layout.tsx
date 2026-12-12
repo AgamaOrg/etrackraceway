@@ -18,11 +18,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ekartraceway.com"),
+  metadataBase: new URL("https://etrackraceway.mjerosa.com"),
   title: "EKartRaceway | Indoor Electric Go-Karting in SM North EDSA & Antipolo",
   description:
     "Book indoor electric go-karting, full-motion racing simulators, birthday parties, and corporate full-track rentals at EKartRaceway SM North EDSA (315m) & EastGate Antipolo (135m).",
   openGraph: {
+    url: "https://etrackraceway.mjerosa.com",
     title: "EKartRaceway | Indoor Electric Go-Karting — SM North EDSA & Antipolo",
     description:
       "Multi-level 315m indoor electric go-kart circuit, full-motion sim center, and instant online booking for weekend races and corporate events.",
@@ -31,9 +32,10 @@ export const metadata: Metadata = {
     siteName: "EKartRaceway",
     images: [
       {
-        url: "/images/karts/kart-3.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://etrackraceway.mjerosa.com/images/karts/kart-3.jpg",
+        width: 1024,
+        height: 623,
+        type: "image/jpeg",
         alt: "EKartRaceway indoor electric go-karts lined up on the starting grid",
       },
     ],
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     title: "EKartRaceway | Indoor Electric Go-Karting in Metro Manila",
     description:
       "Book 7-minute electric kart heats, full-motion simulators, or private track rentals at SM North EDSA & Antipolo.",
-    images: ["/images/karts/kart-3.jpg"],
+    images: ["https://etrackraceway.mjerosa.com/images/karts/kart-3.jpg"],
   },
 };
 
